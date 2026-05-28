@@ -1,0 +1,152 @@
+Project Title
+
+Student Grading Management System
+
+Introduction
+The Student Grading System is a database management project used to store and manage student academic records. It helps schools and colleges maintain student information, subjects, marks, grades, and results efficiently.
+This system reduces manual work and improves accuracy in result management.
+
+Objectives
+Manage student records
+Store subject details
+Record student marks
+Calculate grades automatically
+Generate student reports
+Modules of the Project
+
+1. Student Management
+Stores student information such as:
+Student ID
+Student Name
+Class
+Section
+Phone Number
+
+2. Subject Management
+Maintains subject details:
+Subject ID
+Subject Name
+Credits
+
+3. Marks Management
+Stores marks obtained by students in each subject.
+
+4. Grade Calculation
+Calculates grades based on marks.
+
+5. Report Generation
+Generates student result reports.
+
+Database Schema
+Students Table
+CREATE TABLE Students (
+    Student_ID INT PRIMARY KEY,
+    Student_Name VARCHAR(100),
+    Class VARCHAR(20),
+    Section VARCHAR(10),
+    Phone VARCHAR(15)
+);
+Subjects Table
+CREATE TABLE Subjects (
+    Subject_ID INT PRIMARY KEY,
+    Subject_Name VARCHAR(100),
+    Credits INT
+);
+Marks Table
+CREATE TABLE Marks (
+    Mark_ID INT PRIMARY KEY,
+    Student_ID INT,
+    Subject_ID INT,
+    Marks_Obtained INT,
+    FOREIGN KEY (Student_ID) REFERENCES Students(Student_ID),
+    FOREIGN KEY (Subject_ID) REFERENCES Subjects(Subject_ID)
+);
+Grades Table
+CREATE TABLE Grades (
+    Grade_ID INT PRIMARY KEY,
+    Student_ID INT,
+    Total_Marks INT,
+    Percentage DECIMAL(5,2),
+    Grade VARCHAR(5),
+    FOREIGN KEY (Student_ID) REFERENCES Students(Student_ID)
+);
+Insert Sample Data
+Insert Students
+INSERT INTO Students
+VALUES
+(1, 'Harshitha', 'BCA', 'A', '9876543210'),
+(2, 'Rahul', 'BCA', 'A', '9123456780');
+Insert Subjects
+INSERT INTO Subjects
+VALUES
+(101, 'Database Management System', 4),
+(102, 'Computer Networks', 3),
+(103, 'Operating Systems', 4);
+Insert Marks
+INSERT INTO Marks
+VALUES
+(1, 1, 101, 85),
+(2, 1, 102, 78),
+(3, 1, 103, 90),
+(4, 2, 101, 70),
+(5, 2, 102, 65),
+(6, 2, 103, 80);
+Grade Calculation Example
+Percentage	Grade
+90 - 100	A+
+80 - 89	A
+70 - 79	B
+60 - 69	C
+Below 60	Fail
+Useful SQL Queries
+View All Students
+SELECT * FROM Students;
+View Student Marks
+SELECT 
+    S.Student_Name,
+    Sub.Subject_Name,
+    M.Marks_Obtained
+FROM Marks M
+JOIN Students S ON M.Student_ID = S.Student_ID
+JOIN Subjects Sub ON M.Subject_ID = Sub.Subject_ID;
+Calculate Total and Percentage
+SELECT 
+    S.Student_Name,
+    SUM(M.Marks_Obtained) AS Total_Marks,
+    AVG(M.Marks_Obtained) AS Percentage
+FROM Marks M
+JOIN Students S ON M.Student_ID = S.Student_ID
+GROUP BY S.Student_Name;
+Find Top Student
+SELECT 
+    S.Student_Name,
+    SUM(M.Marks_Obtained) AS Total
+FROM Marks M
+JOIN Students S ON M.Student_ID = S.Student_ID
+GROUP BY S.Student_Name
+ORDER BY Total DESC
+LIMIT 1;
+ER Diagram Explanation
+Entities
+Students
+Subjects
+Marks
+Grades
+Relationships
+One student can study many subjects.
+One subject can belong to many students.
+One student receives one final grade report.
+Advantages
+Easy student record management
+Automatic grade calculation
+Accurate result processing
+Saves time and effort
+Reduces manual errors
+Applications
+Schools
+Colleges
+Universities
+Online learning platforms
+Conclusion
+
+The Student Grading Management System helps educational institutions efficiently manage student records, marks, and grades. It improves accuracy, reduces paperwork, and simplifies result processing.
